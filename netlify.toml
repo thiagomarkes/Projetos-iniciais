@@ -5,3 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Componente que executa o Next.js na Netlify (sem ele as páginas dão erro 404)
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
