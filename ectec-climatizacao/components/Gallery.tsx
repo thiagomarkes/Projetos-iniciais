@@ -1,12 +1,19 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { youtubeId } from '@/lib/util';
 import type { Category, Media, Work } from '@/lib/types';
 
 function BeforeAfter({ before, after, title }: { before: Media; after: Media; title: string }) {
   const [pos, setPos] = useState(50);
+  // No iPhone o controle deslizante nativo não responde ao toque fora do botão; por isso tratamos o dedo aqui.
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    setPos(Math.round(Math.min(100, Math.max(0, ((e.clientX - box.left) / box.width) * 100))));
+  };
   return (
-    <div className="compare">
+    <div className="compare"
+      onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
+      onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e); }}>
       <img src={after.url} alt={`${title}: depois`} loading="lazy" />
       <img src={before.url} alt={`${title}: antes`} loading="lazy" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }} />
       <span className="tag left">Antes</span><span className="tag right">Depois</span>
@@ -17,7 +24,7 @@ function BeforeAfter({ before, after, title }: { before: Media; after: Media; ti
 }
 
 function Item({ m, title, zoom }: { m: Media; title: string; zoom: (url: string) => void }) {
-  if (m.kind === 'video') return <video src={m.url} controls playsInline preload="metadata" />;
+  if (m.kind === 'video') return <video src={`${m.url}#t=0.1`} controls playsInline preload="metadata" />;
   if (m.kind === 'youtube') {
     const id = youtubeId(m.url);
     return id ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /> : null;

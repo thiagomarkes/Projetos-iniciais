@@ -1,6 +1,6 @@
 :root{--navy:#0a1f3d;--blue:#1767c9;--sky:#eaf5fd;--cyan:#5fdcea;--green:#12813f;--text:#27374d;--line:#d8e6f2;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--font-body,system-ui),sans-serif;color:var(--text);line-height:1.65;background:#fff}
 h1,h2,h3{font-family:var(--font-head,system-ui),sans-serif;color:var(--navy);line-height:1.2;text-wrap:balance}
 h1{font-size:clamp(1.9rem,4.5vw,3.1rem)}h2{font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1.25rem}h3{font-size:1.1rem;margin-bottom:.4rem}
@@ -46,9 +46,10 @@ article.card{transition:transform .25s,box-shadow .25s}article.card:hover{transf
 .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}.media-grid.one{grid-template-columns:1fr}
 .media-grid img,.media-grid video,.media-grid iframe{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:#000}
 .zoom{border:0;padding:0;background:none;cursor:zoom-in;overflow:hidden;border-radius:10px}.zoom img{transition:transform .3s}.zoom:hover img{transform:scale(1.05)}
-.compare{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px}
-.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.compare:focus-within{outline:3px solid var(--blue)}
+.compare{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:3rem}.compare:focus-within{outline:3px solid var(--blue)}
 .divider{position:absolute;top:0;bottom:0;width:3px;background:#fff;pointer-events:none}
 .tag{position:absolute;bottom:8px;background:rgba(10,31,61,.8);color:#fff;font-size:.8rem;padding:2px 10px;border-radius:99px}.tag.left{left:8px}.tag.right{right:8px}
 .lightbox{margin:auto;border:0;background:transparent;text-align:center;max-width:94vw}.lightbox img{max-height:80vh;display:block;margin-bottom:12px}.lightbox::backdrop{background:rgba(3,12,26,.9)}

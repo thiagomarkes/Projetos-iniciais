@@ -1,4 +1,4 @@
-name: Testar compilação
+name: Testar site
 on:
   push:
     paths: ['ectec-climatizacao/**', '.github/workflows/build.yml']
@@ -18,3 +18,19 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: chave-de-teste
+      - name: Instalar navegadores (Safari/WebKit e Chrome)
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps webkit chromium
+      - name: Testar em iPhone, iPad e Android
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: http://localhost:54321
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: chave-de-teste
+        run: |
+          node e2e/fake-supabase.mjs &
+          npm start &
+          timeout 60 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done'
+          node e2e/mobile.mjs

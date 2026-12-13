@@ -50,7 +50,7 @@ export function QuoteForm({ services, whatsapp, email, initialService }: { servi
         {result.photos > 0 && <p>Para enviar as fotos pelo WhatsApp ou e-mail, anexe-as na própria conversa.</p>}
         <div className="actions">
           {n && <a className="btn btn-whats" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${n}?text=${encodeURIComponent(result.message)}`}>Enviar pelo WhatsApp</a>}
-          <a className="btn btn-outline" href={`mailto:${email}?subject=Pedido de orçamento&body=${encodeURIComponent(result.message)}`}>Enviar por e-mail</a>
+          <a className="btn btn-outline" href={`mailto:${email}?subject=${encodeURIComponent('Pedido de orçamento')}&body=${encodeURIComponent(result.message)}`}>Enviar por e-mail</a>
         </div>
       </div>
     );
