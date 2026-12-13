@@ -51,7 +51,7 @@ export function QuoteForm({ services, whatsapp, email }: { services: string[]; w
     return (
       <div className="card" role="status">
         <h2>{result.saved ? 'Solicitação recebida!' : 'Falta um passo'}</h2>
-        <p>{result.saved ? 'Se quiser agilizar, envie também pelo WhatsApp.' : 'Não foi possível registrar o pedido no site. Envie pelo WhatsApp ou e-mail para não perdê-lo.'}</p>
+        <p>{result.saved ? 'Se quiser agilizar, envie também pelo WhatsApp.' : 'Para concluir, envie o pedido pelo WhatsApp ou por e-mail. Sem esse envio, ele não chega até nós.'}</p>
         {result.photos > 0 && <p>Para enviar as fotos pelo WhatsApp ou e-mail, anexe-as na própria conversa.</p>}
         <div className="actions">
           {n && <a className="btn btn-whats" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${n}?text=${encodeURIComponent(result.message)}`}>Enviar pelo WhatsApp</a>}
