@@ -13,7 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `Ar-condicionado em ${s.city} | ${s.company_name}`, template: `%s | ${s.company_name}` },
     description: `Instalação, manutenção e higienização de ar-condicionado em ${s.city} - ${s.state}. Solicite um orçamento.`,
     keywords: ['instalação de ar-condicionado', 'manutenção de ar-condicionado', 'limpeza de ar-condicionado', 'ar-condicionado split', `ar-condicionado ${s.city}`],
-    openGraph: { type: 'website', locale: 'pt_BR', siteName: s.company_name, images: s.hero_image_url ? [s.hero_image_url] : undefined },
+    // imagem que aparece ao compartilhar o link no WhatsApp e nas redes sociais
+    openGraph: { type: 'website', locale: 'pt_BR', siteName: s.company_name, images: [s.hero_image_url || `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/og.png`] },
   };
 }
 
@@ -22,7 +23,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'HVACBusiness', name: s.company_name,
     url: process.env.NEXT_PUBLIC_SITE_URL, telephone: s.phone, email: s.email,
-    image: s.hero_image_url || undefined, logo: s.logo_url || undefined, areaServed: s.service_area,
+    image: s.hero_image_url || `${process.env.NEXT_PUBLIC_SITE_URL ?? ''}/og.png`,
+    sameAs: s.google_url ? [s.google_url] : undefined, logo: s.logo_url || undefined, areaServed: s.service_area,
     address: { '@type': 'PostalAddress', streetAddress: s.address, addressLocality: s.city, addressRegion: s.state, addressCountry: 'BR' },
   };
   return (
@@ -33,7 +35,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <footer className="footer">
         <div className="wrap">
           <div><h2>{s.company_name}</h2><p>{s.hero_text}</p></div>
-          <div><h2>Contato</h2><p><a href={telLink(s.phone)}>{s.phone}</a><br /><a href={`mailto:${s.email}`}>{s.email}</a><br />{s.address}<br />{s.city} - {s.state}</p></div>
+          <div><h2>Contato</h2><p><a href={telLink(s.phone)}>{s.phone}</a><br /><a href={`mailto:${s.email}`}>{s.email}</a><br />{s.address}<br />{s.city} - {s.state}
+          {s.google_url && <><br /><a href={s.google_url} target="_blank" rel="noopener noreferrer">Veja a empresa no Google</a></>}</p></div>
           <div><h2>Horário</h2><p>{lines(s.hours).map((h) => <span key={h}>{h}<br /></span>)}Atendemos: {s.service_area}</p></div>
         </div>
         <p className="wrap legal">© {new Date().getFullYear()} {s.company_name} · <Link href="/privacidade">Privacidade</Link></p>

@@ -1,6 +1,6 @@
 export type Settings = Record<
   | 'company_name' | 'logo_url' | 'owner_name' | 'owner_photo_url' | 'phone' | 'whatsapp' | 'email'
-  | 'address' | 'city' | 'state' | 'hours' | 'service_area' | 'map_query'
+  | 'google_url' | 'address' | 'city' | 'state' | 'hours' | 'service_area' | 'map_query'
   | 'hero_title' | 'hero_text' | 'hero_image_url' | 'intro_text' | 'history_text' | 'owner_text'
   | 'experience_text' | 'quality_text' | 'safety_text' | 'care_text' | 'satisfaction_text',
   string
