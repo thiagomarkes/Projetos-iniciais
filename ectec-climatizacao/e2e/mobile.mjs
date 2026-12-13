@@ -50,7 +50,8 @@ for (const [name, engine, device] of targets) {
     await page.locator('dialog[open]').waitFor({ state: 'detached' });
   });
   await step('formulário com foto grande', async () => {
-    await page.goto(base + '/orcamento', { waitUntil: 'networkidle' });
+    await page.goto(base + '/orcamento');
+    await page.waitForTimeout(3000); // espera a página ficar interativa
     // foto de câmera simulada: JPG grande, com muito detalhe
     const jpg = await page.evaluate(() => {
       const c = document.createElement('canvas'); c.width = 3000; c.height = 2250;
