@@ -1,0 +1,28 @@
+name: Verificar site no ar
+on:
+  push:
+    branches: [main]
+    paths: ['ectec-climatizacao/e2e/live.mjs', '.github/workflows/no-ar.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar navegadores
+        working-directory: ectec-climatizacao/e2e
+        run: |
+          npm install --no-save --no-package-lock --prefix . playwright@1
+          npx playwright install --with-deps webkit chromium firefox
+      - name: Testar o site publicado
+        working-directory: ectec-climatizacao/e2e
+        run: node live.mjs
