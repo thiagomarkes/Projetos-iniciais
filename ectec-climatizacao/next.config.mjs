@@ -13,4 +13,8 @@ const nextConfig = {
     }];
   },
 };
-export default nextConfig;
+// GitHub Pages: site estático, publicado em uma subpasta (ver .github/workflows/pages.yml).
+const basePath = process.env.PAGES_BASE_PATH;
+export default basePath
+  ? { output: 'export', basePath, trailingSlash: true, poweredByHeader: false }
+  : nextConfig;

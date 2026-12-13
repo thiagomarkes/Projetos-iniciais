@@ -1,0 +1,43 @@
+name: Publicar no GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ['ectec-climatizacao/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pages-publish
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ectec-climatizacao
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Gerar o site estático
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          # painel, envio pelo servidor e controle de acesso não existem em hospedagem estática
+          rm -rf app/api app/admin middleware.ts
+          npm run build
+          touch out/.nojekyll
+      - name: Enviar para o branch gh-pages
+        working-directory: ectec-climatizacao/out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q -b gh-pages
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git commit -qm "Publica o site"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

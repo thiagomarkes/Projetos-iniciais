@@ -1,16 +1,21 @@
 'use client';
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { BTUS, EQUIPMENT, MAX_PHOTOS, MAX_TOTAL_BYTES, parseQuote, quoteMessage } from '@/lib/quote';
 import { compressImage } from '@/lib/image';
 import { waNumber } from '@/lib/util';
 
 type Result = { message: string; saved: boolean; photos: number };
 
-export function QuoteForm({ services, whatsapp, email, initialService }: { services: string[]; whatsapp: string; email: string; initialService: string }) {
+export function QuoteForm({ services, whatsapp, email }: { services: string[]; whatsapp: string; email: string }) {
   const [errors, setErrors] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
+  const [service, setService] = useState('');
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get('servico');
+    if (wanted && services.includes(wanted)) setService(wanted);
+  }, [services]);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -62,7 +67,7 @@ export function QuoteForm({ services, whatsapp, email, initialService }: { servi
       <label>Telefone/WhatsApp *<input name="phone" type="tel" required maxLength={30} autoComplete="tel" /></label>
       <label>E-mail<input name="email" type="email" maxLength={160} autoComplete="email" /></label>
       <label>Tipo de serviço *
-        <select name="service" required defaultValue={services.includes(initialService) ? initialService : ''}>
+        <select name="service" required value={service} onChange={(e) => setService(e.target.value)}>
           <option value="" disabled>Selecione</option>{services.map((s) => <option key={s}>{s}</option>)}
         </select>
       </label>
