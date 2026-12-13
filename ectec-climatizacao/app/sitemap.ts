@@ -1,0 +1,11 @@
+import type { MetadataRoute } from 'next';
+import { getServices } from '@/lib/data';
+
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const pages = ['', '/servicos', '/portfolio', '/sobre', '/depoimentos', '/orcamento', '/contato'];
+  const services = (await getServices()).map((s) => `/servicos/${s.slug}`);
+  return [...pages, ...services].map((p) => ({ url: base + p }));
+}
